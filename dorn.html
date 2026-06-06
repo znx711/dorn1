@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DORN | الموقع الرسمي 👑</title>
+    <style>
+        :root {
+            --bg-dark: #120b08;       
+            --section-bg: rgba(30, 19, 15, 0.75);    
+            --inner-box: #0b0705;     
+            --accent-gold: #c5a880;   
+            --text-main: #ffffff;     
+            --text-muted: #9e8e84;    
+            --gold-gradient: linear-gradient(135deg, #ebd8be 0%, #a1825d 50%, #6e5436 100%);
+            --card-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ebdcd0; 
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* 🌌 خلفية الأمواج والنجوم المتحركة */
+        .animated-cosmos-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: linear-gradient(to bottom, #140d0a, #070403);
+            overflow: hidden;
+        }
+
+        .deep-wave {
+            position: absolute;
+            bottom: -80px; left: 0; width: 250%; height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none"><path d="M0,60 C150,95 350,15 500,60 C650,95 850,15 1000,60 C1150,95 1300,15 1450,60 L1450,120 L0,120 Z" fill="rgba(197, 168, 128, 0.05)"/></svg>') repeat-x;
+            background-size: 50% 200px;
+            transform-origin: center bottom;
+        }
+        .dw1 { animation: moveWave 24s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite; height: 55%; opacity: 0.95; }
+        .dw2 { animation: moveWave 17s cubic-bezier(0.36, 0.07, 0.19, 0.97) infinite; height: 42%; opacity: 0.7; animation-delay: -2s; }
+        .dw3 { animation: moveWave 12s linear infinite; height: 30%; opacity: 0.45; animation-delay: -5s; }
+
+        @keyframes moveWave {
+            0% { transform: translateX(0) scaleY(1); }
+            50% { transform: translateX(-20%) scaleY(1.25); }
+            100% { transform: translateX(-40%) scaleY(1); }
+        }
+
+        .particles-container {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+        }
+        .particle {
+            position: absolute;
+            display: block;
+            border-radius: 50%;
+            background: rgba(235, 216, 190, 0.6);
+            bottom: -30px;
+            animation: floatUp infinite linear;
+            box-shadow: 0 0 10px rgba(197, 168, 128, 0.8);
+        }
+        
+        .p1 { left: 3%; width: 4px; height: 4px; animation-duration: 11s; }
+        .p2 { left: 9%; width: 2px; height: 2px; animation-duration: 14s; animation-delay: 3s; }
+        .p3 { left: 16%; width: 5px; height: 5px; animation-duration: 19s; animation-delay: 1s; }
+        .p4 { left: 22%; width: 3px; height: 3px; animation-duration: 12s; animation-delay: 5s; }
+        .p5 { left: 28%; width: 6px; height: 6px; animation-duration: 22s; animation-delay: 2s; }
+        .p6 { left: 34%; width: 2px; height: 2px; animation-duration: 15s; animation-delay: 0.5s; }
+        .p7 { left: 41%; width: 4px; height: 4px; animation-duration: 17s; animation-delay: 6s; }
+        .p8 { left: 47%; width: 5px; height: 5px; animation-duration: 20s; animation-delay: 4s; }
+        .p9 { left: 53%; width: 3px; height: 3px; animation-duration: 13s; animation-delay: 7s; }
+        .p10 { left: 59%; width: 6px; height: 6px; animation-duration: 25s; animation-delay: 1.5s; }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 0.9; }
+            100% { transform: translateY(-110vh) translateX(50px); opacity: 0; }
+        }
+
+        /* 🎵 مشغل الصوت الفخم */
+        .audio-player-container {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            background: rgba(30, 19, 15, 0.85);
+            border: 1px solid rgba(197, 168, 128, 0.2);
+            padding: 8px 16px;
+            border-radius: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .audio-btn-wrapper {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .custom-play-icon, .custom-pause-icon {
+            position: absolute;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease;
+        }
+
+        .custom-play-icon {
+            width: 0; 
+            height: 0; 
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-left: 18px solid var(--accent-gold);
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .custom-pause-icon {
+            display: flex;
+            gap: 5px;
+            transform: scale(0) rotate(-45deg);
+            opacity: 0;
+        }
+        .custom-pause-icon span {
+            width: 5px;
+            height: 18px;
+            background-color: var(--accent-gold);
+            border-radius: 2px;
+        }
+
+        .audio-btn-wrapper.playing .custom-play-icon {
+            transform: scale(0) rotate(45deg);
+            opacity: 0;
+        }
+        .audio-btn-wrapper.playing .custom-pause-icon {
+            transform: scale(1) rotate(0deg);
+            opacity: 1;
+        }
+
+        .volume-slider {
+            width: 70px;
+            accent-color: var(--accent-gold);
+            cursor: pointer;
+            opacity: 0.8;
+            transition: 0.3s;
+        }
+        .volume-slider:hover { opacity: 1; }
+
+        /* شاشة البوابة الافتتاحية */
+        .welcome-gate {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: #110b08; z-index: 9999;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            transition: all 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .lightning-flash {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+            background: radial-gradient(circle, rgba(255, 220, 160, 1) 0%, rgba(161, 130, 93, 0.7) 50%, rgba(0,0,0,0) 100%);
+            z-index: 10000; opacity: 0; pointer-events: none;
+        }
+
+        @keyframes strike { 0% { opacity: 0; } 10% { opacity: 1; } 40% { opacity: 0; } }
+        .flash-active { animation: strike 0.4s ease-out forwards; }
+
+        .gate-title { font-size: 5rem; font-weight: 900; color: var(--text-main); letter-spacing: 10px; }
+        .gate-subtitle { color: var(--accent-gold); font-size: 1.3rem; margin-bottom: 40px; letter-spacing: 5px; }
+
+        .laws-btn {
+            background: transparent; color: var(--text-main); border: 2px solid var(--accent-gold);
+            padding: 16px 45px; font-size: 1.2rem; font-weight: 700; border-radius: 50px; cursor: pointer;
+            position: relative; overflow: hidden; transition: 0.4s;
+        }
+        .laws-btn::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: var(--gold-gradient); transition: 0.4s; z-index: -1;
+        }
+        .laws-btn:hover { color: #120b08; box-shadow: 0 0 30px rgba(197, 168, 128, 0.5); transform: scale(1.03); }
+        .laws-btn:hover::before { left: 0; }
+        .welcome-gate.unlock { opacity: 0; visibility: hidden; transform: scale(1.05); pointer-events: none; }
+
+        /* المحتوى الأساسي */
+        .main-content { opacity: 0; transform: translateY(20px); transition: all 0.6s ease; }
+        .main-content.show { opacity: 1; transform: translateY(0); }
+
+        /* البار العلوي */
+        nav {
+            background: rgba(18, 11, 8, 0.93); backdrop-filter: blur(20px);
+            padding: 15px 10%; position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.08);
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        nav .logo { font-size: 1.6rem; font-weight: 900; color: var(--text-main); }
+        nav .logo span { color: var(--accent-gold); font-size: 0.95rem; margin-right: 8px; }
+        nav ul { display: flex; list-style: none; align-items: center; gap: 15px; }
+        nav ul li a {
+            color: var(--text-muted); text-decoration: none; margin-left: 15px;
+            font-weight: 600; font-size: 0.95rem; transition: 0.3s ease; cursor: pointer;
+        }
+        nav ul li a:hover, nav ul li a.active-nav { color: var(--accent-gold); }
+        .nav-discord-btn { background: var(--gold-gradient); color: #120b08 !important; padding: 8px 20px; border-radius: 30px; font-weight: 800 !important; margin-left: 0 !important; }
+
+        /* الهيدر */
+        .header-section { padding: 160px 20px 30px; text-align: center; }
+        .header-section h1 { font-size: 3rem; margin-bottom: 10px; color: var(--text-main); font-weight: 900; }
+        .header-section p { color: var(--accent-gold); max-width: 700px; margin: 0 auto 20px; font-size: 1.15rem; }
+
+        .welcome-join-box {
+            display: inline-flex; align-items: center; gap: 12px; background: rgba(30, 19, 15, 0.5);
+            padding: 8px 22px; border-radius: 50px; border: 1px solid rgba(197, 168, 128, 0.15);
+        }
+        .welcome-join-box h2 { font-size: 1rem; color: #fff; }
+        .welcome-join-link { background: var(--gold-gradient); color: #120b08; padding: 4px 14px; border-radius: 30px; text-decoration: none; font-weight: 800; font-size: 0.85rem; }
+
+        /* حاويات العرض السينمائي للتبديل */
+        .page-view { 
+            display: none; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            padding: 0 2% 40px; 
+            opacity: 0;
+            transform: translateY(30px) scale(0.98);
+            transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .page-view.active-page { display: flex; flex-direction: column; }
+        .page-view.fade-in-cinema { opacity: 1; transform: translateY(0) scale(1); }
+
+        /* صفحة الرئيسية واحصائياتها وميزاتها */
+        .home-info-section { text-align: center; width: 100%; }
+        .section-main-title { font-size: 1.8rem; color: var(--text-main); font-weight: 800; margin-bottom: 8px; }
+        .section-desc { color: var(--text-muted); max-width: 750px; margin: 0 auto 25px; font-size: 1rem; }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        @media (max-width: 992px) { .features-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 576px) { .features-grid { grid-template-columns: 1fr; } }
+
+        .feature-card {
+            background: rgba(22, 14, 11, 0.85); backdrop-filter: blur(8px);
+            border-radius: 12px; padding: 25px 20px; border: 1px solid rgba(197, 168, 128, 0.08);
+            box-shadow: var(--card-shadow); transition: 0.3s; text-align: right;
+        }
+        .feature-card:hover { transform: translateY(-4px); border-color: rgba(197, 168, 128, 0.25); }
+        .feature-icon { font-size: 2.2rem; margin-bottom: 12px; display: block; text-align: center; }
+        .feature-card h3 { color: var(--text-main); font-size: 1.1rem; margin-bottom: 8px; font-weight: 700; }
+        .feature-card p { color: var(--text-muted); font-size: 0.85rem; line-height: 1.5; }
+
+        .stats-bar {
+            background: rgba(11, 7, 5, 0.9); border-radius: 12px; padding: 22px;
+            border: 1px solid rgba(197, 168, 128, 0.05); display: flex;
+            justify-content: space-around; align-items: center; flex-wrap: wrap; gap: 15px;
+            margin-bottom: 40px;
+        }
+        .stat-item { display: flex; align-items: center; gap: 8px; }
+        .stat-number { font-size: 1.8rem; font-weight: 900; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .stat-label { color: var(--text-main); font-size: 0.95rem; }
+
+        /* محتوى القوانين والبنود */
+        .laws-wrapper { display: flex; flex-direction: column; gap: 25px; width: 100%; text-align: right; }
+        .rows-section {
+            background: var(--section-bg); backdrop-filter: blur(8px);
+            border-radius: 16px; padding: 30px; border-top: 4px solid var(--accent-gold);
+            display: flex; flex-direction: column; gap: 15px;
+        }
+        .rows-section h2 {
+            color: var(--text-main); font-size: 1.4rem; font-weight: 800; display: flex; align-items: center; gap: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.03); padding-bottom: 10px;
+        }
+        .rows-section h2 span { background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 1.4rem; }
+        .content-block { display: grid; grid-template-columns: 1.6fr 1fr; gap: 25px; align-items: start; }
+
+        @media (max-width: 850px) { .content-block { grid-template-columns: 1fr; } }
+
+        .rules-list { list-style: none; }
+        .rules-list li { font-size: 0.95rem; margin-bottom: 10px; padding-right: 22px; position: relative; color: #ebdcd0; }
+        .rules-list li::before { content: "✦"; position: absolute; right: 0; color: var(--accent-gold); }
+
+        .action-box { background: var(--inner-box); padding: 20px; border-radius: 12px; border: 1px solid rgba(197, 168, 128, 0.08); }
+        .action-box h4 { color: var(--accent-gold); font-size: 1.05rem; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+        .action-box p { font-size: 0.85rem; color: var(--text-muted); }
+        .action-box ul { list-style: none; margin-top: 5px; }
+        .action-box ul li { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 6px; padding-right: 12px; position: relative; }
+        .action-box ul li::before { content: "•"; position: absolute; right: 0; color: rgba(197, 168, 128, 0.3); }
+
+        .go-to-home-container { text-align: center; margin-top: 15px; margin-bottom: 20px; }
+        .go-to-home-btn {
+            background: var(--gold-gradient); color: #120b08; border: none; padding: 14px 35px;
+            font-size: 1.1rem; font-weight: 800; border-radius: 50px; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(197, 168, 128, 0.3); transition: 0.3s ease;
+        }
+        .go-to-home-btn:hover { transform: scale(1.03); box-shadow: 0 12px 25px rgba(197, 168, 128, 0.4); }
+
+        /* 👑 قسم الطاقم الأعلى الهرمي 👑 */
+        .team-section {
+            margin-top: 40px;
+            text-align: center;
+            width: 100%;
+        }
+        .team-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--text-main);
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .team-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 35px;
+        }
+        
+        /* قمة الهرم: صف الأونر بمفرده فوق */
+        .owner-row-top {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        /* الطبقة الثانية الهرمية: تحت الأونر مباشرة (زنكس) */
+        .sub-owner-row {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        /* قاعدة الهرم: الطاقم المتبقي بالأسفل */
+        .founders-grid-bottom {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            justify-content: center;
+        }
+        @media (max-width: 650px) {
+            .founders-grid-bottom { grid-template-columns: 1fr; gap: 20px; }
+        }
+
+        .team-card-wrapper {
+            background: rgba(22, 14, 11, 0.6);
+            border: 1px solid rgba(197, 168, 128, 0.12);
+            border-radius: 20px;
+            padding: 35px 20px;
+            position: relative;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .team-card-wrapper:hover {
+            transform: translateY(-5px);
+            border-color: rgba(197, 168, 128, 0.4);
+        }
+        .badge-founder {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #a1825d;
+            color: #120b08;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 6px;
+        }
+        .avatar-holder {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            padding: 4px;
+            background: var(--gold-gradient);
+            box-shadow: 0 0 20px rgba(197, 168, 128, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .avatar-holder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            background: #1e130f;
+            display: block;
+        }
+        .member-name {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 12px;
+            font-family: sans-serif;
+        }
+        .member-role {
+            display: inline-block;
+            background: rgba(30, 19, 15, 0.9);
+            border: 1px solid rgba(197, 168, 128, 0.3);
+            color: var(--accent-gold);
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 5px 22px;
+            border-radius: 20px;
+            letter-spacing: 1px;
+        }
+        .role-owner {
+            color: #ebdcd0;
+            border-color: rgba(235, 220, 208, 0.4);
+            background: rgba(40, 28, 22, 0.9);
+        }
+
+        .floating-discord-btn {
+            position: fixed; bottom: 25px; left: 25px; background: #5865F2; color: #fff;
+            padding: 12px 22px; border-radius: 50px; text-decoration: none; font-weight: 700;
+            display: flex; align-items: center; gap: 8px; z-index: 999; box-shadow: 0 10px 25px rgba(0,0,0,0.4); font-size: 0.9rem;
+        }
+        footer { text-align: center; padding: 35px; color: var(--text-muted); font-size: 0.85rem; background: #0d0806; }
+        footer strong { color: var(--accent-gold); }
+    </style>
+</head>
+<body>
+
+    <!-- 🔊 ربط ملف الصوت الافتراضي للموقع -->
+    <audio id="bg-music" src="Bond.mp3" loop preload="auto"></audio>
+
+    <div class="animated-cosmos-bg">
+        <div class="deep-wave dw1"></div>
+        <div class="deep-wave dw2"></div>
+        <div class="deep-wave dw3"></div>
+        <div class="particles-container">
+            <span class="particle p1"></span><span class="particle p2"></span>
+            <span class="particle p3"></span><span class="particle p4"></span>
+            <span class="particle p5"></span><span class="particle p6"></span>
+            <span class="particle p7"></span><span class="particle p8"></span>
+            <span class="particle p9"></span><span class="particle p10"></span>
+        </div>
+    </div>
+
+    <div class="lightning-flash" id="lightning"></div>
+
+    <!-- البوابة التفاعلية الافتتاحية للسيرفر -->
+    <div class="welcome-gate" id="gate">
+        <div class="gate-title">⚡ DORN ⚡</div>
+        <div class="gate-subtitle">👑 COMMUNITY SERVER 👑</div>
+        <button class="laws-btn" onclick="triggerLightningAndUnlock('rules-page')">اضغط لقراءة القوانين ودخول المنصة 📜✦</button>
+    </div>
+
+    <div class="main-content" id="content">
+        <nav>
+            <div class="logo">DORN <span>ترحب بكم 👋</span></div>
+            <ul>
+                <li>
+                    <div class="audio-player-container">
+                        <div class="audio-btn-wrapper" id="audio-toggle-btn" onclick="toggleMusic()">
+                            <div class="custom-play-icon"></div>
+                            <div class="custom-pause-icon">
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                        <input type="range" class="volume-slider" id="volume-ctrl" min="0" max="1" step="0.05" value="0.4" oninput="changeVolume(this.value)">
+                    </div>
+                </li>
+                <li><a id="nav-home" onclick="switchPage('home-page')">🏠 الرئيسية</a></li>
+                <li><a id="nav-rules" onclick="switchPage('rules-page')">📜 القوانين</a></li>
+                <li><a href="https://discord.gg/dorn" target="_blank" class="nav-discord-btn">👾 سيرفر الديسكورد</a></li>
+            </ul>
+        </nav>
+
+        <div class="header-section">
+            <h1 id="dynamic-title">📜 قوانين وأنظمة DORN 📜</h1>
+            <p>منصة متكاملة مخصصة لاستعراض خدمات ومميزات مجتمعنا وتنظيم سلوك الأعضاء ✨</p>
+            <div class="welcome-join-box">
+                <h2>👋 حياك الله في سيرفرنا</h2>
+                <a href="https://discord.gg/dorn" target="_blank" class="welcome-join-link">discord.gg/dorn 🔗</a>
+            </div>
+        </div>
+
+        <!-- ================= 📜 صفحة القوانين ================= -->
+        <div id="rules-page" class="page-view">
+            <div class="laws-wrapper">
+                <!-- 01 / بند الإزالة الفورية -->
+                <div class="rows-section">
+                    <h2><span>01 /</span> 🚫 بند الإزالة الفورية (Permanent Ban)</h2>
+                    <div class="content-block">
+                        <ul class="rules-list">
+                            <li style="color: var(--text-main); font-weight: bold;">❤️ (السيرفر يرحب بكم بكل حب، الرجاء الالتزام بالقوانين).</li>
+                            <li>🤬 السب والشتم الصريح الصارخ، القذف، والتلفظ بألفاظ بذيئة تمس الأعضاء.</li>
+                            <li>👥 العنصرية بجميع أشكالها (العرقية، القبلية، الطائفية، أو تصنيف وفلترة الأعضاء).</li>
+                            <li>🔒 الابتزاز الإلكتروني، التهديد، أو محاولة جمع معلومات وبيانات الأعضاء الخاصة.</li>
+                            <li>🔗 إرسال الروابط الخبيثة والملغمة أو الترويج المباشر وغير المباشر لسيرفرات أخرى.</li>
+                            <li>🔞 نشر وتداول المواد والمقاطع التي تخالف الآداب العامة والأخلاق.</li>
+                            <li>🛑 يمنع التدخل بأمور الدين أو السياسة، ومن يذكر مواضيع تخص الدين والسياسة يتم تبنيده نهائي.</li>
+                        </ul>
+                        <div class="action-box">
+                            <h4>⚠️ القرار الإداري بشكل صارم</h4>
+                            <p>تُطبق عقوبة الباند النهائي مباشرة من السيرفر فور رصد المخالفة من قبل الطاقم الإداري، ولن يتم إرسال تنبيه مسبق.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 02 / ضوابط الدردشة الكتابية -->
+                <div class="rows-section">
+                    <h2><span>02 /</span> 💬 آداب وضوابط الدردشة الكتابية</h2>
+                    <div class="content-block">
+                        <ul class="rules-list">
+                            <li>🚫 يمنع السب أو التلفظ بأي كلمات هابطة تماماً، حتى لو كان ذلك بداعي المزاح والدعابة بين الأصدقاء.</li>
+                            <li>✋ يمنع استخدام أساليب الاستفزاز، التنمر، الاستهزاء، أو محاولة التقليل من شأن أي عضو داخل قنوات الشات.</li>
+                            <li>🔥 يمنع فتح أو تضخيم النقاشات الجدلية الحادة التي تهدف إلى إثارة المشاكل وإفساد متعة الأعضاء الآخرين.</li>
+                            <li>👑 احترام الطاقم الإداري والالتزام التام بالتعليمات الصادرة من مشرفي ومراقبي الشات العام.</li>
+                        </ul>
+                        <div class="action-box">
+                            <h4>⚙️ نظام الانضباط والجزاءات</h4>
+                            <ul>
+                                <li><strong>التطاول والسب في الشات:</strong> 🤐 (Mute) حسب تقدير الإداري من 3 إلى 7 أيام كاملة.</li>
+                                <li><strong>الاستفزاز والجدل أو الاستهبال:</strong> كتم الحساب مؤقت لمدة 48 ساعة.</li>
+                                <li><strong>تجاوز الحدود مع الإدارة:</strong> كتم 3 أيام مع إدراج إنذار رسمي في الملف.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 03 / ضوابط المحادثات الصوتية -->
+                <div class="rows-section">
+                    <h2><span>03 /</span> 🔊 ضوابط القنوات والمحادثات الصوتية</h2>
+                    <div class="content-block">
+                        <ul class="rules-list">
+                            <li>📢 يمنع تشغيل المؤثرات الصوتية الصاخبة والمفاجئة أو الموسيقى الصاخبة المزعجة (Earrape).</li>
+                            <li>🎙️ يمنع استخدام برامج أو تطبيقات تغيير الصوت (Voice Changers) بهدف التشويش أو إزعاج المتواجدين بالروم.</li>
+                            <li>💥 يمنع الصراخ، رفع الصوت بشكل غير مبرر، أو المقاطعة المستمرة للأعضاء داخل القنوات الصوتية العامة.</li>
+                            <li>🔔 يمنع إساءة استخدام خاصية الإشارة أو المنشن الجماعي المزعج دون دافع إداري أو ضرورة قصوى.</li>
+                        </ul>
+                        <div class="action-box">
+                            <h4>🔨 الإجراء الإداري المتبع</h4>
+                            <ul>
+                                <li><strong>الصراخ والتشويش الصوتي:</strong> كتم الحساب شامل (صوتي) لمدة ساعتين مباشرة.</li>
+                                <li><strong>إزعاج مغيرات الصوت:</strong> كتم الحساب شامل (صوتي) لمدة ساعة واحدة مباشرة.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 04 / نظام الإنذارات الرقمية والتحذيرات -->
+                <div class="rows-section">
+                    <h2><span>04 /</span> 📊 نظام الإنذارات الرقمية والتحذيرات (Warns)</h2>
+                    <div class="content-block">
+                        <ul class="rules-list">
+                            <li>⚠️ الـ Spam وتكرار الرسائل، الصور، أو الملصقات في الشات بشكل سريع ومزعج للعين.</li>
+                            <li>🖼️ إغراق الشات العام بمقاطع الفيديو والصور في القنوات غير المخصصة للميديا.</li>
+                            <li>🛠️ التشويش المتعمد، التخريب، أو محاولة تعطيل سير الفعاليات والمناسبات التي ينظمها السيرفر.</li>
+                            <li>🤖 محاولة التلاعب بأوامر البوتات أو تعليق عمل قنوات الأوامر البرمجية.</li>
+                        </ul>
+                        <div class="action-box">
+                            <h4>📈 تراكم المخالفات الحسابية</h4>
+                            <p>يتم مخالفة الشخص وإعطاؤه رتبة (Warn). في حال تكرار المخالفات ووصول حساب المخالف إلى 3 وارنات نشطة، يتم تبنيده تلقائياً من السيرفر لمدة أسبوع كامل.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 05 / التوجيهات والتنببهات المبدئية -->
+                <div class="rows-section">
+                    <h2><span>05 /</span> 💡 التوجيهات والتنبيهات المبدئية</h2>
+                    <div class="content-block">
+                        <ul class="rules-list">
+                            <li>🔄 الدخول والخروج المتكرر السريع من الرومات الصوتية بهدف لفت الانتباه وإشغال الحضور.</li>
+                            <li>👤 استخدام أسماء حسابات (Nicknames) أو صور شخصية مريبة، سياسية، أو غير لائقة بالمجتمع.</li>
+                            <li>📋 تجاهل الإرشادات المبدئية البسيطة التي يرسلها المشرفون داخل الشات لتنظيم تدفق المحادثات.</li>
+                        </ul>
+                        <div class="action-box">
+                            <h4>🛡️ آلية التوجيه والإصلاح</h4>
+                            <p>يتم توجيه العضو شفهياً أو عبر رسالة خاصة لتعديل الاسم/الصورة فوراً. في حال الإصرار والتجاهل، يتم الانتقال تلقائياً لتطبيق العقوبات الزمنية المقررة.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="go-to-home-container">
+                    <button class="go-to-home-btn" onclick="switchPage('home-page')">لقد قرأت جميع القوانين، الدخول للرئيسية 👑</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= 👑 صفحة الرئيسية ================= -->
+        <div id="home-page" class="page-view">
+            <div class="home-info-section">
+                <h2 class="section-main-title">✨ خدمات ومميزات السيرفر</h2>
+                <p class="section-desc">نحن نسعى لبناء بيئة متكاملة تجمع الهواة والمحترفين، هنا حيث تلتقي المتعة بالدعم المتواصل لتقديم أفضل تجربة ديسكورد ممكنة.</p>
+                
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <span class="feature-icon">💻</span>
+                        <h3>الدعم والبرمجة</h3>
+                        <p>نوفر لك الدعم الفني الكامل والمساعدة المتخصصة في مجالات البرمجة، الأكواد، البوتات، وحل المشكلات التقنية بكل سهولة.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🎮</span>
+                        <h3>مساعد الألعاب</h3>
+                        <p>هل تواجه صعوبة في لعبة معينة？ مجتمعنا جاهز لمساعدتك بالإرشادات، تشكيل التيمات، وتقديم النصائح داخل شتى الألعاب.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🎁</span>
+                        <h3>فعاليات وجوائز</h3>
+                        <p>مسابقات دورية ممتعة، بطولات ألعاب جماعية، وفعاليات صوتية مستمرة بجوائز قيمة وحصرية للأعضاء المتفاعلين.</p>
+                    </div>
+                    <div class="feature-card">
+                        <span class="feature-icon">🛡️</span>
+                        <h3>إدارة واعية</h3>
+                        <p>طاقم إداري محترف ومتواجد على مدار الساعة لضمان حمايتك ومنع التجاوزات التي قد تعكر صفو متعتك داخل روماتك.</p>
+                    </div>
+                </div>
+
+                <div class="stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-number">+120</span>
+                        <span class="stat-label">عضو مؤسس ونشط 👥</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">⏳ SOON</span>
+                        <span class="stat-label">المميزات والترقيات القادمة 🚀</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">دعم ومساعدة مستمرة ⚡</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+       <!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DORN | الموقع الرسمي 👑</title>
+    <style>
+        :root {
+            --bg-dark: #120b08;       
+            --section-bg: rgba(30, 19, 15, 0.75);    
+            --inner-box: #0b0705;     
+            --accent-gold: #c5a880;   
+            --text-main: #ffffff;     
+            --text-muted: #9e8e84;    
+            --gold-gradient: linear-gradient(135deg, #ebd8be 0%, #a1825d 50%, #6e5436 100%);
+            --card-shadow: 0 15px 35px rgba(0,0,0,0.6);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ebdcd0; 
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 👑 قسم الطاقم الإداري */
+        .team-section { margin-top: 60px; text-align: center; width: 100%; padding: 40px 20px; }
+        .team-title { font-size: 2.2rem; font-weight: 900; color: var(--text-main); margin-bottom: 40px; }
+        
+        .owner-row { display: flex; justify-content: center; margin-bottom: 50px; }
+        
+        /* عنوان المؤسسين العريض */
+        .founders-title { 
+            font-size: 1.6rem; 
+            font-weight: 900; 
+            color: var(--accent-gold); 
+            margin-bottom: 30px; 
+            padding: 10px;
+            text-shadow: 0 0 15px rgba(197, 168, 128, 0.4);
+        }
+
+        .team-row-triple { 
+            display: flex; 
+            justify-content: center; 
+            gap: 25px; 
+            flex-wrap: wrap;
+            max-width: 900px; 
+            margin: 0 auto; 
+        }
+
+        .team-card-wrapper {
+            background: rgba(22, 14, 11, 0.6);
+            border: 1px solid rgba(197, 168, 128, 0.12);
+            border-radius: 20px;
+            padding: 25px;
+            width: 220px;
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+        .team-card-wrapper:hover { transform: translateY(-8px); border-color: rgba(197, 168, 128, 0.3); }
+        
+        .avatar-holder {
+            width: 120px; height: 120px; margin: 0 auto 15px;
+            border-radius: 50%; padding: 3px; background: var(--gold-gradient);
+            overflow: hidden;
+        }
+        .avatar-holder img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; background: #1e130f; }
+        .member-name { font-size: 1.3rem; font-weight: 800; color: var(--text-main); margin-bottom: 5px; }
+        .member-role { color: var(--accent-gold); font-weight: 700; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+    <div class="team-section">
+        <h2 class="team-title">الطاقم الإداري</h2>
+        
+        <div class="owner-row">
+            <div class="team-card-wrapper">
+                <div class="avatar-holder">
+                    <img src="https://i.ibb.co/6cpsk6Tb/Trok.webp" alt="Trok">
+                </div>
+                <div class="member-name">Trok</div>
+                <div class="member-role">OWNER</div>
+            </div>
+        </div>
+
+        <h3 class="founders-title">[ مؤسسين السيرفر ]</h3>
+
+        <div class="team-row-triple">
+            <div class="team-card-wrapper">
+                <div class="avatar-holder">
+                    <img src="https://i.ibb.co/9HvT9J5M/6NA.webp" alt="6NA">
+                </div>
+                <div class="member-name">6NA</div>
+                <div class="member-role">CEO</div>
+            </div>
+            <div class="team-card-wrapper">
+                <div class="avatar-holder">
+                    <img src="https://i.ibb.co/zd1Mgvv/ZNX.png" alt="ZNX">
+                </div>
+                <div class="member-name">ZNX</div>
+                <div class="member-role">CEO</div>
+            </div>
+            <div class="team-card-wrapper">
+                <div class="avatar-holder">
+                    <img src="https://i.ibb.co/pVb8Bdh/Zins.webp" alt="Zins">
+                </div>
+                <div class="member-name">Zins</div>
+                <div class="member-role">CEO</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+        <a href="https://discord.gg/dorn" target="_blank" class="floating-discord-btn">
+            <span>👾 انضم إلينا على Discord</span>
+        </a>
+
+        <footer>
+            كل الحقوق تنتمي إلى &copy; 2026 <strong>DORN</strong> Community 👑 
+        </footer>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bg-music');
+        const audioBtn = document.getElementById('audio-toggle-btn');
+        
+        audio.volume = 0.4;
+
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play()
+                    .then(() => {
+                        audioBtn.classList.add('playing');
+                    })
+                    .catch(err => {
+                        console.log("تفاعل المستخدم مطلوب لتشغيل الصوت: ", err);
+                    });
+            } else {
+                audio.pause();
+                audioBtn.classList.remove('playing');
+            }
+        }
+
+        function changeVolume(val) {
+            audio.volume = val;
+        }
+
+        function switchPage(pageId) {
+            const allPages = document.querySelectorAll('.page-view');
+            const targetPage = document.getElementById(pageId);
+            
+            document.getElementById('nav-home').classList.remove('active-nav');
+            document.getElementById('nav-rules').classList.remove('active-nav');
+
+            allPages.forEach(page => {
+                if(page.classList.contains('active-page')) {
+                    page.classList.remove('fade-in-cinema');
+                    setTimeout(() => {
+                        page.classList.remove('active-page');
+                    }, 400);
+                }
+            });
+
+            setTimeout(() => {
+                targetPage.classList.add('active-page');
+                setTimeout(() => {
+                    targetPage.classList.add('fade-in-cinema');
+                }, 50);
+
+                if(pageId === 'home-page') {
+                    document.getElementById('nav-home').classList.add('active-nav');
+                    document.getElementById('dynamic-title').innerText = "👑 مجتمع DORN الرسمي 👑";
+                } else {
+                    document.getElementById('nav-rules').classList.add('active-nav');
+                    document.getElementById('dynamic-title').innerText = "📜 قوانين وأنظمة DORN 📜";
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }, 400);
+        }
+
+        function triggerLightningAndUnlock(targetPage) {
+            const gate = document.getElementById('gate');
+            const flash = document.getElementById('lightning');
+            const content = document.getElementById('content');
+
+            flash.classList.add('flash-active');
+
+            audio.play()
+                .then(() => {
+                    audioBtn.classList.add('playing');
+                })
+                .catch(err => {
+                    console.log("المتصفح حجب التشغيل الأولي قبل الضغط.");
+                });
+
+            setTimeout(() => {
+                gate.classList.add('unlock');
+                content.classList.add('show');
+                flash.classList.remove('flash-active');
+                switchPage(targetPage);
+            }, 350);
+        }
+    </script>
+</body>
+</html>
